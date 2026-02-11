@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔐 Sadece Sana Özel</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ff4e8a,#ff8fb1);
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+.container{
+    background: rgba(255,255,255,0.1);
+    padding:40px;
+    border-radius:20px;
+    backdrop-filter: blur(15px);
+    width:320px;
+}
+
+input{
+    padding:10px;
+    border:none;
+    border-radius:20px;
+    width:80%;
+    text-align:center;
+}
+
+button{
+    margin-top:15px;
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    background:white;
+    color:#ff2e73;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ff2e73;
+    color:white;
+}
+
+#lovePage{
+    display:none;
+    animation: fadeIn 2s ease-in-out;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+.heart{
+    position:absolute;
+    color:white;
+    font-size:20px;
+    animation: fall 5s linear infinite;
+}
+
+@keyframes fall{
+    0%{transform:translateY(-10vh);}
+    100%{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="muzik.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="lockScreen">
+    <h2>🔐 Kalbimin Şifresi</h2>
+    <p>İpucu: Beni ilk "iyi ki" yaptığın gün 💕</p>
+    <input type="text" id="password" placeholder="GG.AA.YYYY">
+    <br>
+    <button onclick="checkPassword()">Kilidi Aç</button>
+</div>
+
+<div class="container" id="lovePage">
+    <h2>❤️ Hoşgeldin AŞKIKIM ❤️</h2>
+    <p>O gün sadece bir tarih değildi...</p>
+    <p>Hayatımın en güzel başlangıcıydı.</p>
+    <p>Sen benim en değerlimsin BUSUSUM💖</p>
+    <button onclick="forever()">Sonsuza kadar benim misin? 💍</button>
+</div>
+
+<script>
+let attempts = 0;
+
+function checkPassword(){
+    const correctPassword = "27102025"; // BURAYA TARİHİNİ YAZ
+    const userInput = document.getElementById("password").value;
+
+    if(userInput === correctPassword){
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("lovePage").style.display = "block";
+        document.getElementById("music").play();
+        startHearts();
+    } else {
+        attempts++;
+        if(attempts == 1){
+            alert("Yanlış ama yine de seni seviyorum ❤️");
+        } else if(attempts == 2){
+            alert("Bir daha dene aşkım 😘");
+        } else {
+            alert("Şifre yanlış ama kalbim hep sana açık 💕");
+        }
+    }
+}
+
+function forever(){
+    alert("Zaten kalbim sonsuza kadar senin 💖");
+}
+
+function startHearts(){
+    setInterval(()=>{
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML="❤️";
+        heart.style.left = Math.random()*100+"vw";
+        heart.style.fontSize = (Math.random()*20+15)+"px";
+        document.body.appendChild(heart);
+        setTimeout(()=>{heart.remove()},5000);
+    },300);
+}
+</script>
+
+</body>
+</html>
